@@ -1016,6 +1016,7 @@
     var blocks = (d.blocks || []).filter(function (b) { return b !== posterStrip && (tabs.length || !b.hidden); });
     if (it.id === "aki") {
       blocks = blocks.filter(function (block) { return block.type !== "tester"; }).map(function (block) {
+        if (block.layout === "image-grid") return Object.assign({}, block, { layout: "specimen-pages" });
         return block.layout === "specimen-carousel"
           ? Object.assign({}, block, { layout: "aki-slides" })
           : block;
@@ -1117,7 +1118,10 @@
     blocks.forEach(function (b) {
       if (b === firstMeta) return;
       if (b.type === "meta") {
-        place(h("section", { class: "d-block" }, metaList(b.rows, "d-rows")), b);
+        var teamRows = it.id === "zidao" && b.rows.some(function (row) {
+          return row.label.en === "Curatorial Team";
+        });
+        place(h("section", { class: "d-block" }, metaList(b.rows, teamRows ? "d-rows d-team-rows" : "d-rows")), b);
       } else if (b.type === "text") {
         var links = (b.links || []).map(function (l) { return link(l.href, bi(l.label)); }).filter(Boolean);
         place(h("section", { class: "d-block d-text" },

@@ -630,6 +630,7 @@ html.lang-zh .d-text-body p, html.lang-zh .d-text-body li { line-height: 1.85; }
 .d-rows + .d-links, .d-table-wrap + .d-links { margin-top: 24px; }
 
 .d-rows { margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 26px; }
+.d-team-rows { grid-template-columns: minmax(0, 1fr); }
 .d-rows dt { font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
 .d-rows dd { margin: 4px 0 0; font-size: 14.5px; color: var(--paper-muted); white-space: pre-line; }
 
