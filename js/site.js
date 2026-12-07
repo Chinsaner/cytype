@@ -405,7 +405,7 @@
 
   function coverMedia(item, eager) {
     if (item.coverVideo && !STILL) {
-      return buildVideo({ src: item.coverVideo, poster: item.cover, controls: false });
+      return buildVideo({ src: item.coverVideo + "?v=web2", poster: item.cover, controls: false });
     }
     return img(item.cover, { eager: eager });
   }
@@ -626,7 +626,7 @@
       } else if (!v.paused) {
         v._resume = true;      /* 是滚出去才停的，滚回来接着放 */
         v.pause();
-      } else if (v._seen) {
+      } else if (v._seen && v.controls) {
         v._resume = false;     /* 在画面里时被手动暂停过，滚回来不自作主张 */
       }
       if (en.isIntersecting) v._seen = true;
