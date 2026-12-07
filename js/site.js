@@ -694,9 +694,9 @@
 
   function akiSlides(images) {
     var frame = h("div", { class: "aki-slides" });
-    var interval = 4000;
+    var interval = 2000;
     var duration = images.length * interval;
-    var firstView = [];
+    var animations = [];
     images.forEach(function (item, index) {
       var slide = img(item.src, { alt: item.alt });
       frame.appendChild(slide);
@@ -708,15 +708,25 @@
         { opacity: 1, offset: 1 }
       ], { duration: duration, iterations: Infinity, delay: (index - images.length) * interval });
       playback.pause();
-      firstView.push(playback);
+      animations.push(playback);
     });
+    var visible = false;
+    function updatePlayback() {
+      var playing = visible && !frame.matches(":hover");
+      animations.forEach(function (animation) {
+        if (playing) animation.play();
+        else animation.pause();
+      });
+    }
+    frame.addEventListener("mouseenter", updatePlayback);
+    frame.addEventListener("mouseleave", updatePlayback);
     var observer = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) {
-        firstView.forEach(function (playback) { playback.play(); });
-        observer.disconnect();
-      } else if (!frame.isConnected) {
-        observer.disconnect();
-      }
+      visible = entries[entries.length - 1].isIntersecting;
+      updatePlayback();
+    });
+    galleryCleanups.push(function () {
+      observer.disconnect();
+      animations.forEach(function (animation) { animation.cancel(); });
     });
     observer.observe(frame);
     return frame;
