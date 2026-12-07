@@ -1014,11 +1014,15 @@
     } else if (heroSrc) {
       var heroMeta = META[heroSrc];
       var heroImage = heroSrc;
+      if (it.id === "jigu-hanli") {
+        heroImage = "images/jigu/landscape.webp";
+        heroMeta = [1800, 960];
+      }
       if (it.id === "guqin") heroImage = "images/guqin-header-violet.png";
       if (it.id === "shanghai-sky") heroImage = "images/shanghai-sky-header.png?v=2044";
       frag.appendChild(h("figure", {
         class: "d-hero" + (aspect(heroSrc) > 1.6 ? " is-wide" : ""),
-        style: heroMeta ? "--ar:" + aspect(heroSrc) + ";--nw:" + heroMeta[0] + "px" : null
+        style: heroMeta ? "--ar:" + (heroMeta[0] / heroMeta[1]) + ";--nw:" + heroMeta[0] + "px" : null
       }, img(heroImage, { eager: true })));
     }
 
@@ -1102,6 +1106,12 @@
       frag.appendChild(node);
     }
 
+    if (it.id === "jigu-hanli") {
+      blocks.unshift({ type: "images", layout: "specimen-pages", images: [
+        { src: "images/jigu/columns.webp", alt: "集古汉隶竖排字样：日星、江山、海潮、松月", size: [1800, 960] },
+        { src: "images/jigu/water.webp", alt: "集古汉隶字形对照：永、江、海、潮", size: [1800, 960] }
+      ] });
+    }
     if (futura) blocks = futuraArticle(blocks, heroSrc);
     if (it.id === "jingzhe-an") {
       var studyPages = Array.from({ length: 17 }, function (_, index) {
