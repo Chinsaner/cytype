@@ -31,6 +31,12 @@
   var typefaces = sections.find(function (section) { return section.id === "typefaces"; });
   if (typefaces) {
     var items = typefaces.items;
+    var aki = items.find(function (item) { return item.id === "aki"; });
+    var guqinIndex = items.findIndex(function (item) { return item.id === "guqin"; });
+    if (aki && guqinIndex >= 0) {
+      var guqin = items.splice(guqinIndex, 1)[0];
+      items.splice(items.indexOf(aki), 0, guqin);
+    }
     var precedingItem = items.find(function (item) { return item.id === "lihei"; });
     ["futura-100", "jingzhe-an", "shanghai-sky"].forEach(function (id) {
       var index = items.findIndex(function (item) { return item.id === id; });
