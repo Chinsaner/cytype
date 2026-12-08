@@ -1111,6 +1111,10 @@
       blocks.unshift({ type: "images", layout: "specimen-pages", images: [
         { src: "images/jigu/book.webp", alt: "集古汉隶展开字样册：江山大字与汉字密排", size: [1800, 960] },
         { src: "images/jigu/columns.webp", alt: "集古汉隶竖排字样：日星、江山、海潮、松月", size: [1800, 960] },
+        { src: "images/jigu/moonrise.webp", alt: "山月与 Moonrise 中拉标题", size: [1800, 960] },
+        { src: "images/jigu/alphabet.webp", alt: "集古汉隶拉丁大小写、数字与标点", size: [1800, 960] },
+        { src: "images/jigu/tides.webp", alt: "江、海、潮中英对照", size: [1800, 960] },
+        { src: "images/jigu/night-index.webp", alt: "日、星、月与拉丁索引", size: [1800, 960] },
         { src: "images/jigu/slips.webp", alt: "山月、海潮、日星三张竖幅印刷签样机", size: [1800, 960] },
         { src: "images/jigu/water.webp", alt: "集古汉隶字形对照：永、江、海、潮", size: [1800, 960] }
       ] });
