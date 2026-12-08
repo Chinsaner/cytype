@@ -1107,6 +1107,7 @@
     }
 
     if (it.id === "jigu-hanli") {
+      blocks = blocks.filter(function (block) { return !(block.images || []).some(function (im) { return im.src.startsWith("assets/details/jigu-hanli/jigu-hanli-detail-"); }); });
       blocks.unshift({ type: "images", layout: "specimen-pages", images: [
         { src: "images/jigu/book.webp", alt: "集古汉隶展开字样册：江山大字与汉字密排", size: [1800, 960] },
         { src: "images/jigu/columns.webp", alt: "集古汉隶竖排字样：日星、江山、海潮、松月", size: [1800, 960] },
