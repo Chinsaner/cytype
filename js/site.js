@@ -1015,8 +1015,8 @@
       var heroMeta = META[heroSrc];
       var heroImage = heroSrc;
       if (it.id === "jigu-hanli") {
-        heroImage = "images/jigu/landscape.webp";
-        heroMeta = [1800, 960];
+        heroImage = "images/jigu/character-sheet.webp";
+        heroMeta = [2105, 948];
       }
       if (it.id === "guqin") heroImage = "images/guqin-header-violet.png";
       if (it.id === "shanghai-sky") heroImage = "images/shanghai-sky-header.png?v=2044";
