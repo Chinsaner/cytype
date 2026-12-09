@@ -1068,6 +1068,10 @@
     var lead = (hero.lead && hero.lead.length ? hero.lead : it.summary) || [];
     var kicker = hero.kicker || it.kicker || (parent ? parent.title : null);
     var headLinks = ((firstMeta && firstMeta.links) || []).map(function (l) { return link(l.href, bi(l.label)); }).filter(Boolean);
+    if (it.id === "atypi-2026") headLinks.push(h("a", {
+      href: "shared/atypi-stanford-speaking-certificate.pdf", target: "_blank", rel: "noopener"
+    }, bi({ en: "Speaker certificate (PDF)", zh: "演讲证书（PDF）" })));
+
 
     frag.appendChild(h("header", { class: "d-head" + (heroSrc ? "" : " is-bare") },
       h("div", null,
