@@ -644,6 +644,32 @@ html.lang-zh .d-text-body p, html.lang-zh .d-text-body li { line-height: 1.85; }
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.06);
 }
+/* 集古汉隶样张（js 里 jiguSpecimen）：底图 images/jigu/specimen-sheets.webp 透明底，上面叠三张参考字和三条橘红连线。
+   底图左边那条深灰主线离图左边 --lead 像素（最下面几张小纸往左多出这几像素），让主线对齐详情栏左边、图右边对齐详情栏右边 */
+.jigu-spec { margin: 0; }
+.jigu-spec-art {
+  position: relative;
+  width: calc(100% * var(--w) / (var(--w) - var(--lead)));
+  margin-left: calc(-100% * var(--lead) / (var(--w) - var(--lead)));
+}
+.jigu-spec-art > img { display: block; width: 100%; height: auto; }
+.jigu-spec-ref, .jigu-spec-line { position: absolute; display: block; }
+.jigu-spec-ref img { display: block; width: 100%; height: 100%; }
+/* 参考字从暗处慢慢浮出来（--show 0→1，js 按滚动位置给），连线从单字那边往右画出去（--draw 0→1）。
+   参考字顺着连线的方向从左边滑到位；不能从右边滑进来，手机上会把页面撑出横向滚动 */
+.jigu-spec-ref {
+  opacity: var(--show, 1);
+  filter: blur(calc((1 - var(--show, 1)) * 14px));
+  transform: translateX(calc((var(--show, 1) - 1) * 28px));
+  transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s var(--ease);
+}
+.jigu-spec-line {
+  background: #f83f0f;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--draw, 1));
+  transition: transform 0.6s var(--ease);
+}
 
 /* 横向图片带：活动照片、展览图 */
 .d-row {
@@ -1040,6 +1066,81 @@ body.mode-detail.jingzhe-detail {
 body.mode-detail.jingzhe-detail .close-btn,
 body.mode-detail.jingzhe-detail .dial-mini,
 body.mode-detail.jingzhe-detail .lang-btn.is-active { background: #262626; }
+/* 2026-12-11 用户定：集古汉隶详情页整页黑底，照静者安那一页的深色写法；顶图是透明底，不要圆角（字贴着图边） */
+body.mode-detail.jigu-detail {
+  color-scheme: dark;
+  --paper: #000;
+  --paper-ink: #f5f5f5;
+  --paper-muted: #aaa;
+  --paper-line: rgba(255,255,255,.24);
+}
+body.mode-detail.jigu-detail .close-btn,
+body.mode-detail.jigu-detail .dial-mini,
+body.mode-detail.jigu-detail .lang-btn.is-active { background: #262626; }
+body.mode-detail.jigu-detail .close-btn:hover { background: #333; }
+.jigu-detail .d-hero img { border-radius: 0; }
+
+/* 2026-12-11 光标群搭页面（js 里的 swarmBuild，目前只用在集古汉隶详情页）：
+   彩色光标（飞的时候是带白边的小箭头，干活时换成十字、文字、钢笔、箭头），标尺、橘红参考线、蓝色的框和尺寸标签 */
+.sw { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.sw > * { position: absolute; left: 0; top: 0; }
+.sw-cur { z-index: 3; will-change: transform; transition: opacity 0.3s ease; }
+.sw-cur.is-away { opacity: 0; }
+.sw-i { position: absolute; display: none; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55)); }
+.sw-cur[data-tool="fly"] .sw-fly, .sw-cur[data-tool="arrow"] .sw-arrow, .sw-cur[data-tool="cross"] .sw-cross,
+.sw-cur[data-tool="beam"] .sw-beam, .sw-cur[data-tool="pen"] .sw-pen { display: block; }
+.sw-fly { left: -2.5px; top: -2.5px; transform-origin: 2.5px 2.5px; }
+.sw-arrow { left: -2px; top: -2px; }
+.sw-cross { left: -10.5px; top: -10.5px; }
+.sw-beam { left: -6.5px; top: -10.5px; }
+.sw-pen { left: -2.5px; top: -18.5px; }
+.sw-fly path, .sw-arrow path, .sw-pen path { fill: var(--c); stroke: #fff; stroke-width: 1.4px; stroke-linejoin: round; }
+.sw-pen .sw-slit { fill: none; stroke: #fff; stroke-width: 1.2px; }
+.sw-cross path, .sw-beam path { fill: none; stroke: var(--c); stroke-width: 2px; stroke-linecap: round; }
+.sw-name {
+  position: absolute; left: 12px; top: 16px; display: none;
+  padding: 3px 6px 4px; border-radius: 5px; background: var(--c); color: #fff;
+  font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap;
+}
+.sw-cur.is-busy .sw-name { display: block; }
+.sw-cur.is-light .sw-name { color: #141414; }
+.sw-cur.is-flip .sw-name { left: auto; right: 8px; }
+.sw-ruler { z-index: 2; background: rgba(16, 16, 16, 0.96); opacity: 0; transition: opacity 0.35s ease, transform 0.45s var(--ease); }
+.sw-ruler canvas { display: block; }
+.sw-ruler-x { box-shadow: 0 1px 0 #2c2c2c; transform: translateY(-100%); }
+.sw-ruler-y { box-shadow: 1px 0 0 #2c2c2c; transform: translateX(-10px); }
+.sw-ruler.is-on { opacity: 1; transform: none; }
+.sw-guide { bottom: 0; width: 1px; background: #f83f0f; opacity: 0; transition: opacity 0.35s ease; }
+.sw-guide.is-on { opacity: 0.85; }
+.sw-box { z-index: 1; box-sizing: border-box; border: 1px solid #0d99ff; transition: opacity 0.3s ease; }
+.sw-box.is-fill { background: rgba(255, 255, 255, 0.07); }
+.sw-box.is-sel { border-width: 1.5px; }   /* 几个光标同时选中同一条时框会叠在一起，所以只描边不填色 */
+.sw-tag {
+  z-index: 1; padding: 3px 5px 4px; border-radius: 4px; color: #fff;
+  font-size: 10.5px; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
+  transition: opacity 0.3s ease;
+}
+.sw-tag.is-blue { background: #0d99ff; }
+.sw-tag.is-red { background: #f83f0f; }
+.sw-tag.is-mid { transform: translateX(-50%); }
+.sw-caret { z-index: 1; animation: swBlink 1s steps(1) infinite; }
+@keyframes swBlink { 50% { opacity: 0; } }
+.sw-anchor {
+  z-index: 1; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; box-sizing: border-box;
+  background: #fff; border: 1.5px solid #0d99ff; transition: opacity 0.3s ease;
+}
+.sw-meas { z-index: 1; background: #f83f0f; transition: opacity 0.3s ease; }
+.sw-ghost { z-index: 1; margin: 0; display: block; opacity: 0.8; outline: 1px solid #0d99ff; }
+.sw-ghost.is-picked dt, .sw-ghost.is-picked dd { background: rgba(13, 153, 255, 0.45); }
+.sw .is-out { opacity: 0; }
+/* 图上的字一个个引出来：每个字是一张和整张图一样大、位置一样的图，用 clip-path 只露出这个字（js 里 putGlyph）；
+   字出来时外面闪一下打字那个光标颜色的框（闪完 js 就拿掉） */
+.sw-glyphs { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.sw-gi { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-repeat: no-repeat; background-size: 100% 100%; }
+.sw-gb { position: absolute; outline: 1px solid var(--c, #0d99ff); outline-offset: 1px; opacity: 0; animation: swGlyphBox 0.7s ease-out backwards; }
+@keyframes swGlyphBox { from { opacity: 1; } }
+.sw-blank { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none; }
+.sw-cur[data-tool="vbeam"] .sw-beam { display: block; transform: rotate(90deg); }
 body.yourong-detail { --paper: #d8ff32; --paper-muted: #454637; }
 body.futura-detail { --paper: #ffef89; }
 .futura-detail .d-hero img { width: 100%; max-height: none; border-radius: 12px; }
