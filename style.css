@@ -11,24 +11,6 @@
 }
 
 @font-face {
-  font-family: "Easy Lihei";
-  src: url("assets/fonts/Easy-goingLihei-SemiBold.woff") format("woff");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Easy Lihei Titles";
-  src: url("assets/fonts/Easy-goingLihei-Titles-20260714.woff?v=subset-1") format("woff");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Youran Lihei";
-  src: url("assets/fonts/YouranLihei-SemiBold.woff?v=subset-2") format("woff");
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Noto Sans SC";
   src: url("assets/fonts/NotoSansSC-Regular-subset.woff2") format("woff2");
   font-weight: 400;
@@ -242,7 +224,7 @@ p {
 }
 
 h1 {
-  font-family: "Easy Lihei Titles", "Youran Lihei", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", sans-serif;
 }
 
 .home-title {
@@ -252,7 +234,7 @@ h1 {
 .home-title h1 {
   max-width: 1120px;
   margin: 0;
-  font-family: "Easy Lihei Titles", "Youran Lihei", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", sans-serif;
   font-size: clamp(74px, 8vw, 140px);
   font-weight: 800;
   letter-spacing: 0;
@@ -563,7 +545,7 @@ h1 {
 .talks-hero h1 {
   max-width: 1120px;
   margin: 0;
-  font-family: "Easy Lihei Titles", "Youran Lihei", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", sans-serif;
   font-size: clamp(74px, 8vw, 140px);
   font-weight: 800;
   letter-spacing: 0;
@@ -582,7 +564,7 @@ h1 {
 .activities-hero h1 {
   max-width: 1180px;
   margin: 0;
-  font-family: "Easy Lihei Titles", "Youran Lihei", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", sans-serif;
   font-size: clamp(58px, 7vw, 118px);
   font-weight: 800;
   letter-spacing: 0;
@@ -1505,7 +1487,7 @@ h1 {
 }
 
 .font-lihei {
-  font-family: "Easy Lihei", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", sans-serif;
 }
 
 .image-stack {
